@@ -1,0 +1,33 @@
+FUNGSI hitung_parkir(status, kendaraan, lama_jam):
+    JIKA kendaraan == "motor" MAKA
+        biaya_awal <- 2000
+        tarif_tambahan <- 1000
+    SEBALIKNYA JIKA kendaraan == "mobil" MAKA
+        biaya_awal <- 5000
+        tarif_tambahan <- 2000
+    SEBALIKNYA
+        LEMPAR_ERROR "Jenis kendaraan tidak valid."
+    AKHIR JIKA
+
+    JIKA lama_jam > 1 MAKA
+        jam_lebih <- lama_jam - 1
+        biaya_tambahan <- jam_lebih * tarif_tambahan
+    SEBALIKNYA
+        biaya_tambahan <- 0
+    AKHIR JIKA
+
+    subtotal <- biaya_awal + biaya_tambahan
+
+    JIKA status == "mahasiswa" MAKA
+        diskon <- subtotal * 0.20
+    SEBALIKNYA JIKA status == "dosen" MAKA
+        diskon <- subtotal * 0.30
+    SEBALIKNYA JIKA status == "pengunjung" MAKA
+        diskon <- 0
+    SEBALIKNYA
+        LEMPAR_ERROR "Status pengguna tidak valid."
+    AKHIR JIKA
+
+    total <- subtotal - diskon
+    KEMBALIKAN biaya_awal, biaya_tambahan, diskon, total
+AKHIR FUNGSI
